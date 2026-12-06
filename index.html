@@ -934,6 +934,8 @@ body.is-editing .foot .is-ed:hover,body.is-editing .foot .is-ed:focus{background
   --f-read:"Newsreader",Georgia,"Times New Roman",serif;
   --v-black:#0a0a0b; --v-white:#fdfeff;
   --v-navy:#1b2f4e; --v-green:#1fbf75; --v-green-hover:#3bd08a; --v-green-deep:#0f8a52;
+  /* Single shared CTA token: the same green as the top-bar Book a demo button. */
+  --cta:var(--v-green); --cta-ink:var(--v-black); --cta-hover:var(--v-green-hover);
   --v-grey-1:#f1f2f4; --v-grey-2:#e4e6ea; --v-grey-3:#aeb2b9; --v-grey-4:#6d7179;
   --edge:max(clamp(20px,3.4vw,56px),calc(50% - 760px));
   --ease-out:cubic-bezier(.16,1,.3,1);
@@ -988,10 +990,10 @@ body{overflow-x:clip}
 .pill__menu:hover{opacity:.65}
 .pill__cta{
   display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;
-  background:var(--v-green);color:var(--v-black);font:500 14px/1 var(--f-display);white-space:nowrap;
+  background:var(--cta);color:var(--cta-ink);font:500 14px/1 var(--f-display);white-space:nowrap;
   transition:background-color .22s var(--ease-out),transform .12s var(--ease-out);
 }
-.pill__cta:hover{background:var(--v-green-hover)}
+.pill__cta:hover{background:var(--cta-hover);color:var(--cta-ink)}
 .pill__cta:active{transform:translateY(1px)}
 .pill :focus-visible{outline:2px solid var(--v-green);outline-offset:2px}
 .pill__panel{
@@ -1512,6 +1514,69 @@ a.tk__pill:hover,a.tk__pill:focus-visible{background:color-mix(in srgb,var(--tc)
 @media (min-width:761px){.foot__base{align-items:center}}
 @media (max-width:760px){.foot__marks{margin:4px 0 8px;gap:12px;align-self:flex-start}.foot__mark img{height:48px;width:48px}}
 
+/* =====================================================================
+   Shared CTA green. Every filled call-to-action uses --cta (#1fbf75),
+   the same green as the top-bar Book a demo button, with dark ink
+   (#0a0a0b, 8.26:1) and the same hover as the nav button (--cta-hover).
+   ===================================================================== */
+.btn--ink,
+.btn--green,
+a.way__more[href="#book-a-demo"],
+.wedo .sechead a[href="#book-a-demo"]{
+  background:var(--cta);
+  border-color:var(--cta);
+  color:var(--cta-ink);
+  text-decoration:none;
+}
+.btn--ink:hover,
+.btn--green:hover,
+a.way__more[href="#book-a-demo"]:hover,
+.wedo .sechead a[href="#book-a-demo"]:hover{
+  background:var(--cta-hover);
+  border-color:var(--cta-hover);
+  color:var(--cta-ink);
+}
+.btn--ink:active,
+.btn--green:active{
+  transform:translateY(1px);
+}
+.btn--ink:focus-visible,
+.btn--green:focus-visible,
+a.way__more[href="#book-a-demo"]:focus-visible,
+.wedo .sechead a[href="#book-a-demo"]:focus-visible{
+  outline:2px solid var(--v-black);
+  outline-offset:2px;
+}
+/* Secondary button CTAs stay visually quieter, but they are still green. */
+.btn--line{
+  background:transparent;
+  border-color:var(--cta);
+  color:var(--v-black);
+}
+.btn--line:hover{
+  background:var(--cta);
+  border-color:var(--cta);
+  color:var(--cta-ink);
+}
+.btn--line:focus-visible{
+  outline:2px solid var(--v-black);
+  outline-offset:2px;
+}
+a.way__more[href="#book-a-demo"],
+.wedo .sechead a[href="#book-a-demo"]{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:0 16px;
+  border:1px solid var(--cta);
+  border-radius:999px;
+  font:500 14px/1 var(--f-display);
+  white-space:nowrap;
+  transition:background-color .22s var(--ease-out),border-color .22s var(--ease-out),color .22s var(--ease-out),transform .12s var(--ease-out);
+}
+
 
 /* =====================================================================
    Guide template (round 16). Every guide page is built from these shared
@@ -1573,10 +1638,10 @@ a.tk__pill:hover,a.tk__pill:focus-visible{background:color-mix(in srgb,var(--tc)
 .gd-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(28px,3vw,40px)}
 .gd-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;
   font:500 1rem/1 var(--gd-sans);white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .3s var(--gd-ease)}
-.gd-btn--go{background:var(--v-green);color:#0a0a0b}
-.gd-btn--go:hover{background:var(--v-green-hover)}
-.gd-btn--ghost{border-color:rgba(255,255,255,.42);color:#fff}
-.gd-btn--ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.gd a.gd-btn--go,.gd .gd-btn--go{background:var(--cta,var(--v-green));color:var(--cta-ink,var(--v-black))}
+.gd a.gd-btn--go:hover,.gd .gd-btn--go:hover{background:var(--cta-hover,var(--v-green-hover));color:var(--cta-ink,var(--v-black))}
+.gd a.gd-btn--ghost,.gd .gd-btn--ghost{border-color:var(--cta,var(--v-green));color:var(--cta,var(--v-green))}
+.gd a.gd-btn--ghost:hover,.gd .gd-btn--ghost:hover{background:var(--cta,var(--v-green));border-color:var(--cta,var(--v-green));color:var(--cta-ink,var(--v-black))}
 .gd-arr{display:inline-block;transition:transform .3s var(--gd-ease)}
 .gd-btn:hover .gd-arr,.gd-more__a:hover .gd-arr{transform:translateX(5px)}
 .gd .gd-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 1rem/1.2 var(--gd-sans);text-decoration:underline;text-decoration-color:var(--gd-rule);text-decoration-thickness:1.5px;text-underline-offset:.3em;padding:10px 0}
@@ -1859,10 +1924,10 @@ a.gd-tile:hover{transform:translateY(-3px);border-color:rgba(27,47,78,.3);box-sh
 .bk-area{min-height:8.5rem;resize:vertical;font-size:1.125rem}
 .bk-err{margin:12px 0 0;color:#8a1f1f;font-size:1rem;min-height:1.4em}
 .bk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
-.bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;
-  font:500 1rem/1 var(--bk-sans);background:var(--v-green,#1fbf75);color:#0a0a0b;cursor:pointer;white-space:nowrap}
-.bk-btn:hover{background:var(--v-green-hover,#3bd08a)}
-.bk-btn[disabled]{opacity:.6;cursor:wait}
+.bk a.bk-btn,.bk .bk-btn,.bk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid transparent;
+  font:500 1rem/1 var(--bk-sans);background:var(--cta,var(--v-green,#1fbf75));color:var(--cta-ink,var(--v-black));cursor:pointer;white-space:nowrap}
+.bk a.bk-btn:hover,.bk .bk-btn:hover,.bk-btn:hover{background:var(--cta-hover,var(--v-green-hover,#3bd08a));color:var(--cta-ink,var(--v-black))}
+.bk a.bk-btn[disabled],.bk .bk-btn[disabled],.bk-btn[disabled]{opacity:.6;cursor:wait}
 .bk-arr{display:inline-block;transition:transform .3s var(--bk-ease)}
 .bk-btn:hover .bk-arr{transform:translateX(5px)}
 .bk-back,.bk-skip,.bk-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;background:none;border:0;font:500 1rem/1.2 var(--bk-sans);color:var(--bk-navy-2);cursor:pointer;
