@@ -2238,14 +2238,12 @@ html body :is(.btn,.gd-btn,.bk-btn)[disabled]{opacity:.45;cursor:not-allowed;tra
    Fixed-width mono tiles, so the line never changes width as it flips.
    ===================================================================== */
 .cover__rows span.has-flap{gap:6px}
-.cover__rows x-flap.flap{display:inline-flex;flex:none;gap:.5px;padding:0;margin:0;border:0;font:600 7.2px/1 var(--f-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--ink,#131313)}
-.cover__rows x-flap x-c{position:relative;display:block;flex:none;box-sizing:content-box;width:1ch;height:1em;line-height:1;margin:0;border:0;padding:1.4px .35px;text-align:center;font-weight:600;
-  background:rgb(10 10 11 / .055);border-radius:1px;transform-origin:50% 50%;
-  background-image:linear-gradient(to bottom,transparent calc(50% - .25px),rgb(10 10 11 / .16) calc(50% - .25px),rgb(10 10 11 / .16) calc(50% + .25px),transparent calc(50% + .25px))}
-.cover__rows x-flap x-c.is-blank{background-color:rgb(10 10 11 / .018);background-image:none}
-.cover__rows x-flap x-c.is-flip{animation:flapturn 70ms linear}
-@keyframes flapturn{0%{transform:scaleY(.12);filter:brightness(.6)}100%{transform:scaleY(1);filter:none}}
-@media (prefers-reduced-motion:reduce){.cover__rows x-flap x-c.is-flip{animation:none}}
+/* r25: no tiles. Resting text is plain solid black mono on the white card, as crisp as the other lines.
+   The flicker is only the glyphs cycling (r22.js); no background, box, transform, filter or opacity at any point. */
+.cover__rows x-flap.flap{display:inline-flex;flex:none;gap:0;padding:0;margin:0;border:0;background:none;font:600 7.2px/1 var(--f-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace);font-variant-numeric:tabular-nums;letter-spacing:0;color:#0a0a0b;-webkit-font-smoothing:antialiased}
+.cover__rows x-flap x-c{position:static;display:block;flex:none;box-sizing:content-box;width:1ch;height:1em;line-height:1;margin:0;border:0;padding:0;text-align:center;font-weight:600;color:#0a0a0b;
+  background:none;border-radius:0;box-shadow:none;transform:none;filter:none;opacity:1;animation:none}
+.cover__rows x-flap x-c.is-blank,.cover__rows x-flap x-c.is-flip{background:none;transform:none;filter:none;opacity:1;animation:none}
 </style>
 <style id="r23-css">
 /* r23 C: larger industry tiles that open, accordion style, to what each industry typically answers to */
