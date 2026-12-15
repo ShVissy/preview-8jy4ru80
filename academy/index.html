@@ -2079,6 +2079,102 @@ a.gd-tile:hover{transform:translateY(-3px);border-color:rgba(27,47,78,.3);box-sh
 .ac-article .ac-hero,.ac-lesson .ac-hero{padding-bottom:clamp(20px,3vw,36px)}
 .ac-body > .ac-h2:first-child{margin-top:0;padding-top:clamp(8px,1.5vw,20px)}
 .ac-article .gd-layout,.ac-lesson .gd-layout{padding-top:clamp(16px,2.5vw,32px)}
+</style><style id="academy-colour-css">
+/* Colour-coded Help categories and Academy tracks. Colour is a quiet wayfinding cue; Vissibl green stays the action colour. */
+.ac-cat{position:relative;overflow:hidden;background:var(--ac-tint,#fff);border-color:color-mix(in srgb,var(--ac-hue,#131313) 22%,#fff);padding-left:18px;align-items:center;min-height:64px}
+.ac-cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac-hue,#131313)}
+.ac-cat:hover{border-color:var(--ac-hue,#131313)}
+.ac-cat__t{display:flex;align-items:center;gap:10px;min-width:0}
+.ac-cat__t::before{content:"";width:9px;height:9px;border-radius:999px;background:var(--ac-hue,#858583);flex:none}
+.ac-cat .mono{white-space:nowrap;flex:none;color:var(--ac-hue,#4a4a48);font-size:.72rem;letter-spacing:.04em}
+.ac-row{position:relative;overflow:hidden;padding-top:18px}
+.ac-row::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac-hue,#e4e4e2);opacity:.85}
+.ac-row:hover{border-color:var(--ac-hue,#131313)}
+.ac-row > .mono{color:var(--ac-hue,#4a4a48);display:flex;align-items:center;gap:8px}
+.ac-row > .mono::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--ac-hue,#858583);flex:none}
+.ac-article[data-ac-hue] .gd-eyebrow{color:var(--ac-hue)}
+.ac-article[data-ac-hue] .gd-eyebrow::before{background:var(--ac-hue)}
+.ac-article[data-ac-hue] .gd-crumbs a[data-path^="/help/"]:not([data-path="/help"]){color:var(--ac-hue)}
+.ac-article[data-ac-hue] .gd-eyebrow::after,.ac-lesson[data-ac-hue] .gd-eyebrow::after{content:"";display:inline-block;width:28px;height:2px;border-radius:999px;background:var(--ac-hue);opacity:.7}
+.ac-lesson[data-ac-hue] .gd-eyebrow{color:var(--ac-hue)}
+.ac-lesson[data-ac-hue] .gd-eyebrow::before{background:var(--ac-hue)}
+.ac-lesson[data-ac-hue] .gd-crumbs a[data-path^="/academy/"]:not([data-path="/academy"]){color:var(--ac-hue)}
+.phero[data-ac-hue] h1{position:relative}
+.phero[data-ac-hue] .crumbs a[data-path^="/help/"]:not([data-path="/help"]),.phero[data-ac-hue] .crumbs a[data-path^="/academy/"]:not([data-path="/academy"]){color:var(--ac-hue)}
+.phero[data-ac-hue] .crumbs > span:last-child{color:var(--ac-hue)}
+.phero[data-ac-hue] .wrap{position:relative}
+.phero[data-ac-hue] h1::before{content:"";display:inline-block;width:12px;height:12px;border-radius:999px;background:var(--ac-hue);margin-right:14px;vertical-align:middle;transform:translateY(-.12em)}
+.card.ac-card[data-ac-hue] .card__img{background:var(--ac-tint);border-bottom:3px solid var(--ac-hue)}
+.card.ac-card[data-ac-hue] .card__img b{color:color-mix(in srgb,var(--ac-hue) 55%,#fff)}
+.card.ac-card[data-ac-hue] .card__body > .mono{color:var(--ac-hue);display:flex;align-items:center;gap:8px}
+.card.ac-card[data-ac-hue] .card__body > .mono::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--ac-hue);flex:none}
+.ac-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ac-filter{display:inline-flex;align-items:center;gap:8px;border:1px solid #e4e4e2;border-radius:999px;background:#fff;padding:8px 14px;font:500 .86rem/1 Geist,system-ui,sans-serif;color:#131313;cursor:pointer}
+.ac-filter::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--ac-hue,#858583)}
+.ac-filter:hover{border-color:var(--ac-hue,#131313)}
+.ac-filter[aria-pressed="true"]{background:var(--ac-tint,#f3f3f2);border-color:var(--ac-hue,#131313);color:var(--ac-hue,#131313);box-shadow:inset 0 0 0 1px var(--ac-hue,#131313)}
+.ac-filter:focus-visible{outline:2px solid #131313;outline-offset:2px}
+.ac-filter--all::before{background:#131313}
+
+/* Reading layout for every Help article and Academy lesson: one centred column, shared left edge. */
+.ac-article,.ac-lesson{--ac-read:680px;--ac-gutter:clamp(20px,5vw,32px)}
+.ac-article .ac-hero,.ac-lesson .ac-hero{padding:calc(var(--pill-clear, 96px) + clamp(20px,3vw,40px)) var(--ac-gutter) 0}
+.ac-article .ac-hero .gd-hero__txt,.ac-lesson .ac-hero .gd-hero__txt{max-width:var(--ac-read);margin:0 auto;padding:0}
+.ac-article .gd-crumbs,.ac-lesson .gd-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px;font-size:.8rem;letter-spacing:.02em;text-transform:none}
+.ac-article .gd-eyebrow,.ac-lesson .gd-eyebrow{margin:0 0 14px;font-size:.8rem;letter-spacing:.02em;text-transform:none;font-weight:500}
+.ac-article .gd-h1,.ac-lesson .gd-h1{font-size:clamp(2rem,1.4rem + 1.8vw,2.75rem);line-height:1.12;letter-spacing:-.02em;max-width:none;margin:0}
+.ac-article .gd-stand,.ac-lesson .gd-stand{margin:18px 0 0;max-width:none;font-size:clamp(1.125rem,1.05rem + .3vw,1.25rem);line-height:1.6;font-weight:400;color:#4a5160}
+.ac-lesson .gd-meta{display:flex;gap:28px;margin:22px 0 0;padding:0;border:0}
+.ac-lesson .gd-meta dt{font-size:.8rem;letter-spacing:.02em;text-transform:none;color:#6b7280}
+.ac-lesson .gd-meta dd{margin:2px 0 0;font-size:.95rem}
+.ac-lesson .ac-video{max-width:calc(var(--ac-read) + 2*var(--ac-gutter));margin:clamp(28px,4vw,44px) auto 0;padding:0 var(--ac-gutter);box-sizing:border-box}
+.ac-article .gd-layout,.ac-lesson .gd-layout{display:block;position:relative;max-width:var(--ac-read);margin:0 auto;padding:clamp(28px,4vw,44px) var(--ac-gutter) clamp(48px,6vw,80px);box-sizing:border-box;background:transparent}
+.ac-article .gd-main,.ac-lesson .gd-main{max-width:none}
+/* inline contents list (small screens and mid widths) */
+.ac-article .gd-toc,.ac-lesson .gd-toc{position:static;max-height:none;overflow:visible;padding:0 0 8px;margin:0 0 28px}
+.ac-article .gd-toc__t,.ac-lesson .gd-toc__t{font-size:.85rem;letter-spacing:.01em;text-transform:none;color:#6b7280;margin:0 0 6px}
+.ac-article .gd-toc ol,.ac-lesson .gd-toc ol{display:block;border-left:2px solid #ececea}
+.ac-article .gd-toc a,.ac-lesson .gd-toc a{min-height:0;padding:5px 0 5px 14px;border:0;font-size:.95rem;line-height:1.4}
+/* sticky contents only when there is room beside the column */
+@media (min-width:1280px){
+  .ac-article .gd-layout,.ac-lesson .gd-layout{display:grid;grid-template-columns:minmax(0,1fr) min(var(--ac-read),calc(100% - 2*var(--ac-gutter))) minmax(0,1fr);column-gap:40px;max-width:none;padding-left:var(--ac-gutter);padding-right:var(--ac-gutter);align-items:start}
+  .ac-article .gd-layout > .gd-main,.ac-lesson .gd-layout > .gd-main{grid-column:2;grid-row:1}
+  .ac-article .gd-layout > .gd-toc,.ac-lesson .gd-layout > .gd-toc{grid-column:3;grid-row:1;position:sticky;top:calc(var(--pill-clear, 96px) + 16px);justify-self:start;width:220px;max-width:100%;margin:0;padding:0;max-height:calc(100dvh - var(--pill-clear, 96px) - 32px);overflow:auto}
+}
+/* body type */
+.ac-body{font-size:1.0625rem;line-height:1.65;color:#2b3140}
+.ac-body .gd-p,.ac-body li{font-size:1.0625rem;line-height:1.65;max-width:none;color:#2b3140}
+.ac-body .gd-p{margin:0 0 1.1em}
+.ac-body > .ac-h2:first-child{margin-top:0;padding-top:0}
+.ac-body .ac-h2{font-size:clamp(1.4rem,1.2rem + .6vw,1.65rem);line-height:1.25;letter-spacing:-.01em;margin:2.4em 0 .7em;padding-top:0}
+.ac-body .ac-h3{font-size:1.15rem;line-height:1.35;margin:1.8em 0 .5em}
+/* numbered steps: visible step number */
+.ac-body ol.ac-ol{list-style:none;padding:0;margin:0 0 1.4em;counter-reset:acstep}
+.ac-body ol.ac-ol > li{counter-increment:acstep;position:relative;padding:0 0 0 46px;margin:0 0 1.15em;min-height:30px}
+.ac-body ol.ac-ol > li::before{content:counter(acstep);position:absolute;left:0;top:.05em;width:30px;height:30px;border-radius:999px;background:#f1f2f1;color:#131313;font:600 .9rem/30px Geist,system-ui,sans-serif;text-align:center}
+.ac-body ol.ac-ol > li > .ac-shot,.ac-body ol.ac-ol > li > figure{margin-left:0}
+.ac-body ul.ac-ul{padding-left:1.25em;margin:0 0 1.3em;line-height:1.65}
+.ac-body ul.ac-ul > li{margin:.4em 0}
+.ac-body ul.ac-ul > li::marker{color:#9a9a96}
+/* images and placeholders share the column */
+.ac-shot{margin:18px 0 26px}
+.ac-shot__frame{max-width:none;width:100%;box-sizing:border-box;border-radius:14px}
+.ac-shot__tag{text-transform:none;letter-spacing:.01em;font-size:.78rem}
+.ac-body .ac-table{font-size:.95rem;line-height:1.5}
+.ac-related{margin-top:36px;border-top:1px solid #ececea;padding-top:18px}
+.ac-related .gd-label{font-size:.85rem;letter-spacing:.01em;text-transform:none;color:#6b7280}
+.ac-related ul{line-height:1.7}
+/* previous / next */
+.ac-pn{margin-top:40px;gap:12px}
+.ac-pn__a{border-color:#ececea;border-radius:14px;padding:16px 18px;gap:6px}
+.ac-pn__a .mono{font-size:.8rem;letter-spacing:.01em;text-transform:none;color:#6b7280}
+.ac-pn__a{font-size:1rem;line-height:1.4}
+@media (max-width:640px){.ac-pn{grid-template-columns:1fr}.ac-pn__a--n{grid-column:1;text-align:left}.ac-body ol.ac-ol > li{padding-left:40px}}
+
+.ac-body ol.ac-ol > li .ac-shot{margin:14px 0 6px}
+.ac-shot__tag{text-transform:none !important;letter-spacing:.01em}
+.ac-pn__a--n:only-child{grid-column:1 / -1;text-align:left}
+.ac-body h2#ac-related + p, .ac-body h2#ac-related + p + p{display:none}
 </style></head>
 <body data-view="human">
 <a class="skip" href="#main">Skip to content</a>
@@ -4250,6 +4346,113 @@ a.gd-tile:hover{transform:translateY(-3px);border-color:rgba(27,47,78,.3);box-sh
     });
   }
   new MutationObserver(fill).observe(document.body, { childList: true, subtree: true }); fill();
+})();
+</script><script id="academy-colour-js">
+(function(){
+  var HUE = {
+    'getting-started':['#1F4E79','#E9EDF2'],
+    'dashboard-and-my-tasks':['#4A4F8A','#EDEDF3'],
+    'compliance':['#0F5F66','#E7EFF0'],
+    'risk':['#8A3A2A','#F3EBEA'],
+    'assurance':['#6B3A6E','#F0EBF0'],
+    'vissi-ai':['#7A2E5C','#F2EAEF'],
+    'vendors':['#6B4E16','#F0EDE8'],
+    'reports-and-history':['#3E5566','#ECEEF0'],
+    'settings':['#4F4A44','#EDEDEC'],
+    'support':['#8A2F4F','#F3EAED']
+  };
+  var TRACK = {'get-started':'getting-started','compliance':'compliance','audits-and-improvement':'assurance','suppliers-and-vendor-risk':'vendors'};
+  var NAMES = {'getting-started':'Getting started','dashboard-and-my-tasks':'Dashboard and My Tasks','compliance':'Compliance','risk':'Risk','assurance':'Assurance','vissi-ai':'Vissi AI','vendors':'Vendors','reports-and-history':'Reports and history','settings':'Settings and admin','support':'Support'};
+  function hueOf(href){
+    if(!href) return null;
+    var m = href.match(/^\/help\/([a-z0-9-]+)/); if (m && HUE[m[1]]) return m[1];
+    m = href.match(/^\/academy\/([a-z0-9-]+)/); if (m && TRACK[m[1]]) return TRACK[m[1]];
+    return null;
+  }
+  function paint(el, key){ if(!key) return; el.style.setProperty('--ac-hue', HUE[key][0]); el.style.setProperty('--ac-tint', HUE[key][1]); el.setAttribute('data-ac-hue', key); }
+  function route(){ return (location.hash || '').replace(/^#/, '').split('#')[0]; }
+  function apply(){
+    // category tiles
+    document.querySelectorAll('.ac-cat').forEach(function(a){ paint(a, hueOf(a.getAttribute('data-path') || a.getAttribute('href'))); });
+    // article cards (hub, category pages, search results)
+    document.querySelectorAll('.ac-row').forEach(function(a){ paint(a, hueOf(a.getAttribute('data-path') || a.getAttribute('href'))); });
+    // academy course cards and lesson cards
+    document.querySelectorAll('.card.ac-card').forEach(function(a){ paint(a, hueOf(a.getAttribute('data-path') || a.getAttribute('href'))); });
+    var r = route();
+    // article and lesson pages
+    document.querySelectorAll('.ac-article').forEach(function(el){ var m = r.match(/^help-([a-z-]+?)-(?:[a-z0-9-]+)$/); var k = null; Object.keys(HUE).forEach(function(c){ if (r.indexOf('help-' + c + '-') === 0) k = c; }); paint(el, k); });
+    document.querySelectorAll('.ac-lesson').forEach(function(el){ var k = null; Object.keys(TRACK).forEach(function(c){ if (r.indexOf('academy-' + c + '-') === 0) k = TRACK[c]; }); paint(el, k); });
+    // category / course landing pages
+    document.querySelectorAll('.phero').forEach(function(el){
+      var k = null;
+      if (HUE[r.replace(/^help-/, '')] && r.indexOf('help-') === 0) k = r.replace(/^help-/, '');
+      if (TRACK[r.replace(/^academy-/, '')] && r.indexOf('academy-') === 0) k = TRACK[r.replace(/^academy-/, '')];
+      if (k) paint(el, k); else { el.removeAttribute('data-ac-hue'); }
+    });
+    // filter chips on the Help hub
+    var cats = document.querySelector('.ac-cats');
+    if (cats && r === 'help' && !document.querySelector('.ac-filters')) {
+      var bar = document.createElement('div'); bar.className = 'ac-filters'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Filter articles by area');
+      var mk = function(key, label){ var b = document.createElement('button'); b.type = 'button'; b.className = 'ac-filter' + (key ? '' : ' ac-filter--all'); b.textContent = label; b.setAttribute('aria-pressed', key ? 'false' : 'true'); b.dataset.key = key || ''; if (key) paint(b, key); return b; };
+      bar.appendChild(mk('', 'All areas'));
+      Object.keys(HUE).forEach(function(k){ bar.appendChild(mk(k, NAMES[k])); });
+      var head = document.querySelector('.ac-results'); head = head && head.previousElementSibling;
+      (head && head.classList.contains('sheethead') ? head : cats).parentNode.insertBefore(bar, head && head.classList.contains('sheethead') ? head : cats.nextSibling);
+      bar.addEventListener('click', function(e){
+        var b = e.target.closest('.ac-filter'); if (!b) return;
+        var key = b.dataset.key, n = 0;
+        bar.querySelectorAll('.ac-filter').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        document.querySelectorAll('.ac-results .ac-row').forEach(function(c){ var on = !key || c.getAttribute('data-ac-hue') === key; c.hidden = !on; if (on) n++; });
+        var cnt = document.querySelector('[data-ac-count]'); if (cnt) cnt.textContent = n + ' article' + (n === 1 ? '' : 's');
+        var none = document.querySelector('.ac-none'); if (none) none.hidden = n > 0;
+      });
+    }
+  }
+  var pending = false;
+  new MutationObserver(function(){ if (pending) return; pending = true; requestAnimationFrame(function(){ pending = false; apply(); }); }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('hashchange', function(){ setTimeout(apply, 0); });
+  document.addEventListener('input', function(e){ if (e.target && e.target.matches && e.target.matches('[data-ac-search]')) { document.querySelectorAll('.ac-filter').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.key ? 'false' : 'true'); }); } });
+  apply();
+})();
+</script><script id="academy-reading-js">
+(function(){
+  var DATA = null;
+  function pages(){ if (!DATA) { try { DATA = JSON.parse(document.getElementById('site-data').textContent); } catch(e) { DATA = {}; } } return DATA; }
+  function h1(key){ var p = pages()[key]; if (!p) return ''; var m = p.h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/); return m ? m[1].replace(/<[^>]+>/g, '').trim() : (p.t || '').split(' | ')[0]; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function route(){ return (location.hash || '').replace(/^#/, '').split('#')[0]; }
+  function layout(){
+    var r = route();
+    document.querySelectorAll('.ac-article, .ac-lesson').forEach(function(art){
+      if (art.dataset.acRead) return; art.dataset.acRead = '1';
+      var main = art.querySelector('.gd-main'); if (!main) return;
+      // Help articles: add previous / next within the same category
+      var m = r.match(/^help-([a-z0-9-]+)$/);
+      if (art.classList.contains('ac-article') && !art.querySelector('.ac-pn')) {
+        var cat = art.querySelector('.gd-crumbs a[data-path^="/help/"]:not([data-path="/help"])');
+        var cs = cat ? cat.getAttribute('data-path').split('/')[2] : null;
+        if (cs) {
+          var order = Array.prototype.map.call(document.querySelectorAll('#site-data'), function(){ return 0; });
+          var keys = Object.keys(pages()).filter(function(k){ return k.indexOf('help-' + cs + '-') === 0 && pages()[k].p && pages()[k].p.split('/').length === 4; });
+          // keep hub order
+          var hub = pages()['help-' + cs];
+          if (hub) { var seq = []; var re = /data-path="(\/help\/[^"]+)"|href="#(help-[^"]+)"/g, mm; while ((mm = re.exec(hub.h))) { var k2 = mm[2] || mm[1].replace(/^\//, '').replace(/\//g, '-'); if (keys.indexOf(k2) > -1 && seq.indexOf(k2) < 0) seq.push(k2); } if (seq.length) keys = seq; }
+          var i = keys.indexOf(r);
+          if (i > -1 && keys.length > 1) {
+            var nav = document.createElement('nav'); nav.className = 'ac-pn'; nav.setAttribute('aria-label', 'Articles');
+            var link = function(k, label, next){ return '<a class="ac-pn__a' + (next ? ' ac-pn__a--n' : '') + '" href="#' + k + '"><span class="mono">' + label + '</span>' + esc(h1(k)) + '</a>'; };
+            nav.innerHTML = (i > 0 ? link(keys[i-1], 'Previous article', false) : '') + (i < keys.length - 1 ? link(keys[i+1], 'Next article', true) : '');
+            var rel = main.querySelector('.ac-related'); if (rel) main.insertBefore(nav, rel); else main.appendChild(nav);
+          }
+        }
+      }
+      // contents list: start closed-looking? keep visible; move nothing.
+    });
+  }
+  var pending = false;
+  new MutationObserver(function(){ if (pending) return; pending = true; requestAnimationFrame(function(){ pending = false; layout(); }); }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('hashchange', function(){ setTimeout(layout, 0); });
+  layout();
 })();
 </script></body>
 </html>
