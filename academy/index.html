@@ -2175,7 +2175,79 @@ a.gd-tile:hover{transform:translateY(-3px);border-color:rgba(27,47,78,.3);box-sh
 .ac-shot__tag{text-transform:none !important;letter-spacing:.01em}
 .ac-pn__a--n:only-child{grid-column:1 / -1;text-align:left}
 .ac-body h2#ac-related + p, .ac-body h2#ac-related + p + p{display:none}
-</style></head>
+</style><style id="r22-css">
+/* =====================================================================
+   r22 (15 Dec 2026). Part B: one shared pill for every call to action.
+   Two sizes only: default (48px) and nav compact (40px, 44px tap area).
+   Filled CTAs use --cta with --cta-ink label text; secondary CTAs are the
+   same pill with a green outline. Radius 980px, as apple.com pills use.
+   ===================================================================== */
+:root{
+  --cta-r:980px;
+  --cta-h:48px; --cta-px:24px; --cta-fs:16px;
+  --cta-h-sm:40px; --cta-px-sm:18px; --cta-fs-sm:14px;
+  --cta-fw:500;
+  --cta-ring:0 0 0 2px var(--v-white,#fdfeff),0 0 0 4px var(--v-black,#0a0a0b);
+  --cta-ease:cubic-bezier(.2,.7,.2,1);
+}
+html body :is(.btn,.gd-btn,.bk-btn,.plinks a,a.way__more[href="#book-a-demo"],.wedo .sechead a[href="#book-a-demo"]){
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--cta-h);padding:0 var(--cta-px);
+  border-radius:var(--cta-r);border:1.5px solid var(--cta);
+  font:var(--cta-fw) var(--cta-fs)/1 var(--f-text,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif);
+  letter-spacing:-.011em;white-space:nowrap;text-decoration:none!important;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;outline:none;
+  transition:background-color .18s var(--cta-ease),border-color .18s var(--cta-ease),color .18s var(--cta-ease),transform .12s var(--cta-ease),box-shadow .18s var(--cta-ease);
+}
+/* filled: the primary call to action */
+html body :is(.btn--ink,.btn--green,.gd-btn--go,.bk-btn:not(.bk-btn--ghost),a.way__more[href="#book-a-demo"],.wedo .sechead a[href="#book-a-demo"]){
+  background:var(--cta);border-color:var(--cta);color:var(--cta-ink);
+}
+html body :is(.btn--ink,.btn--green,.gd-btn--go,.bk-btn:not(.bk-btn--ghost),a.way__more[href="#book-a-demo"],.wedo .sechead a[href="#book-a-demo"]):hover{
+  background:var(--cta-hover);border-color:var(--cta-hover);color:var(--cta-ink);
+}
+/* secondary: same pill, green outline, quiet fill on hover */
+html body :is(.btn--line,.gd-btn--ghost,.bk-btn--ghost,.plinks a){
+  background:transparent;border-color:var(--cta);color:var(--v-black,#0a0a0b);
+}
+html body :is(.btn--line,.gd-btn--ghost,.bk-btn--ghost,.plinks a):hover{
+  background:color-mix(in oklch,var(--cta) 16%,transparent);border-color:var(--cta);color:var(--v-black,#0a0a0b);
+}
+/* nav compact: 40px pill, the hit area grows to 44px */
+html body :is(.pill__cta,.nav__cta){
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--cta-h-sm);padding:0 var(--cta-px-sm);border-radius:var(--cta-r);
+  background:var(--cta);color:var(--cta-ink);border:0;
+  font:var(--cta-fw) var(--cta-fs-sm)/1 var(--f-text,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif);
+  letter-spacing:-.006em;white-space:nowrap;outline:none;-webkit-tap-highlight-color:transparent;
+  transition:background-color .18s var(--cta-ease),transform .12s var(--cta-ease),box-shadow .18s var(--cta-ease);
+}
+html body :is(.pill__cta,.nav__cta)::after{content:"";position:absolute;inset:-2px -2px}
+html body :is(.pill__cta,.nav__cta):hover{background:var(--cta-hover);color:var(--cta-ink)}
+/* press and focus, shared */
+html body :is(.btn,.gd-btn,.bk-btn,.plinks a,a.way__more[href="#book-a-demo"],.wedo .sechead a[href="#book-a-demo"],.pill__cta,.nav__cta):active{transform:scale(.97)}
+html body :is(.btn,.gd-btn,.bk-btn,.plinks a,a.way__more[href="#book-a-demo"],.wedo .sechead a[href="#book-a-demo"],.pill__cta,.nav__cta):focus-visible{outline:none;box-shadow:var(--cta-ring)}
+html body :is(.btn,.gd-btn,.bk-btn)[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html body :is(.btn,.gd-btn,.bk-btn,.plinks a,a.way__more,.wedo .sechead a,.pill__cta,.nav__cta){transition:none}
+  html body :is(.btn,.gd-btn,.bk-btn,.plinks a,a.way__more,.wedo .sechead a,.pill__cta,.nav__cta):active{transform:none}
+}
+
+/* =====================================================================
+   r22 Part A: split-flap framework lines on the bound audit pack.
+   Fixed-width mono tiles, so the line never changes width as it flips.
+   ===================================================================== */
+.cover__rows span.has-flap{gap:6px}
+.cover__rows x-flap.flap{display:inline-flex;flex:none;gap:.5px;padding:0;margin:0;border:0;font:600 7.2px/1 var(--f-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--ink,#131313)}
+.cover__rows x-flap x-c{position:relative;display:block;flex:none;box-sizing:content-box;width:1ch;height:1em;line-height:1;margin:0;border:0;padding:1.4px .35px;text-align:center;font-weight:600;
+  background:rgb(10 10 11 / .055);border-radius:1px;transform-origin:50% 50%;
+  background-image:linear-gradient(to bottom,transparent calc(50% - .25px),rgb(10 10 11 / .16) calc(50% - .25px),rgb(10 10 11 / .16) calc(50% + .25px),transparent calc(50% + .25px))}
+.cover__rows x-flap x-c.is-blank{background-color:rgb(10 10 11 / .018);background-image:none}
+.cover__rows x-flap x-c.is-flip{animation:flapturn 70ms linear}
+@keyframes flapturn{0%{transform:scaleY(.12);filter:brightness(.6)}100%{transform:scaleY(1);filter:none}}
+@media (prefers-reduced-motion:reduce){.cover__rows x-flap x-c.is-flip{animation:none}}
+</style>
+</head>
 <body data-view="human">
 <a class="skip" href="#main">Skip to content</a>
 
@@ -4454,5 +4526,82 @@ a.gd-tile:hover{transform:translateY(-3px);border-color:rgba(27,47,78,.3);box-sh
   window.addEventListener('hashchange', function(){ setTimeout(layout, 0); });
   layout();
 })();
-</script></body>
+</script><script id="r22-js">
+
+/* r22 Part A: split-flap framework lines on the bound audit pack (Sheet 06, Bind).
+   Lines 1 to 3 cycle through frameworks the site already says Vissibl covers, Australian first;
+   line 4 always reads Client requirements. Starts when the pack is bound, pauses off screen or
+   when the tab is hidden, never runs under reduced motion. The tiles are aria-hidden; the stage
+   (role=img) carries a static description. */
+(function () {
+  const scene = document.getElementById('scene'), stage = document.getElementById('stage');
+  if (!scene || !stage) return;
+  const rowsEl = scene.querySelector('.cover__rows');
+  if (!rowsEl) return;
+  const spans = Array.from(rowsEl.querySelectorAll(':scope > span'));
+  if (spans.length < 4) return;
+  const FW = ['Essential Eight', 'APRA CPS 234', 'Privacy Act 1988', 'AML/CTF Act', 'WHS Act',
+              'ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 27001', 'ISO 42001', 'SOC 2', 'NIST CSF', 'GDPR', 'EU AI Act'];
+  const FIXED = 'Client requirements';
+  const W = FIXED.length;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const AZ = n => Array.from({ length: 26 }, (_, i) => String.fromCharCode(n + i)).join('');
+  const UP = AZ(65) + '0123456789/', LO = AZ(97);
+  const lines = spans.map(sp => {
+    const txt = sp.textContent.trim();
+    const i = sp.querySelector('i');
+    sp.textContent = ''; if (i) sp.appendChild(i);
+    sp.classList.add('has-flap');
+    const flap = document.createElement('x-flap'); flap.className = 'flap'; flap.setAttribute('aria-hidden', 'true');
+    const cells = [];
+    for (let n = 0; n < W; n++) { const b = document.createElement('x-c'); flap.appendChild(b); cells.push(b); }
+    sp.appendChild(flap);
+    const ln = { cells, text: '' }; setLine(ln, txt); return ln;
+  });
+  function pad(t) { return (t + ' '.repeat(W)).slice(0, W); }
+  function put(b, ch) { b.textContent = ch === ' ' ? '\u00a0' : ch; b.classList.toggle('is-blank', ch === ' '); }
+  function setLine(ln, t) { const p = pad(t); ln.cells.forEach((b, n) => put(b, p[n])); ln.text = t; }
+  /* the static description for assistive tech */
+  const desc = ' On the closed pack, the framework lines show examples of what Vissibl covers: Essential Eight, APRA CPS 234, Privacy Act 1988, AML/CTF Act, WHS Act, ISO 9001, ISO 14001, ISO 45001, ISO 27001, ISO 42001, SOC 2, NIST CSF, GDPR, EU AI Act and client requirements.';
+  const lab = stage.getAttribute('aria-label') || '';
+  if (lab.indexOf('framework lines') < 0) stage.setAttribute('aria-label', lab + desc);
+
+  const timers = new Set();
+  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; };
+  function flipTo(ln, t, delay) {
+    const from = pad(ln.text), to = pad(t); ln.text = t;
+    ln.cells.forEach((b, n) => {
+      if (from[n] === to[n]) return;
+      const pool = /[a-z]/.test(to[n]) ? LO : UP;
+      const steps = to[n] === ' ' ? 1 + (Math.random() * 2 | 0) : 2 + (Math.random() * 4 | 0);
+      for (let s = 0; s <= steps; s++) {
+        later(() => {
+          const ch = s === steps ? to[n] : pool[Math.random() * pool.length | 0];
+          put(b, ch); b.classList.remove('is-flip'); void b.offsetWidth; b.classList.add('is-flip');
+        }, delay + n * 24 + s * 58);
+      }
+    });
+  }
+  let idx = 0, tick = 0, running = false, visible = false;
+  function step() {
+    for (let l = 0; l < 3; l++) flipTo(lines[l], FW[(idx + l) % FW.length], l * 260);
+    if (lines[3].text !== FIXED) flipTo(lines[3], FIXED, 3 * 260);
+    idx = (idx + 3) % FW.length;
+  }
+  function loop() { step(); tick = later(loop, 2900); }
+  function start() { if (running) return; running = true; tick = later(loop, 900); }
+  function stop() { running = false; timers.forEach(clearTimeout); timers.clear(); }
+  function sync() {
+    const go = scene.dataset.phase === 'bind' && visible && !document.hidden && !reduce.matches;
+    if (go) start(); else stop();
+  }
+  new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['data-phase'] });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(stage);
+  document.addEventListener('visibilitychange', sync);
+  if (reduce.addEventListener) reduce.addEventListener('change', sync);
+  window.__flap = { lines, step, stop, sync };
+})();
+
+</script>
+</body>
 </html>
