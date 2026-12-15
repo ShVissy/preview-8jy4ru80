@@ -3609,7 +3609,7 @@ window.__weather = function (THREE, ctx) {
       globe.add(new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.MeshBasicMaterial({ map: landTexture(), toneMapped: false })));
       scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.003, 96, 64), shadeMaterial()));
       const wx = window.__weather ? window.__weather(THREE, { scene, globe, camera, root, renderer }) : null;
-      if (wx) (window.__wx = window.__wx || []).push(wx);
+      if (wx) { wx.id = root.id; (window.__wx = window.__wx || []).push(wx); }
 
       const places = callouts.map(el => ({ el, lat: Number(el.dataset.lat), lon: Number(el.dataset.lon), text: $('.callout__text', el), lead: $('.callout__lead', el), on: false, score: 0, front: 0, x: 0, y: 0, tw: 0, th: 0, ly: 0, want: 0 }));
       places.forEach(p => { p.local = toVec(p.lat, p.lon, 1.004); });
