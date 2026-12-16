@@ -2259,6 +2259,9 @@ html body :is(#proof,#frameworks,#programme) :is(.btn--line,.gd-btn--ghost,.plin
 @media (prefers-reduced-motion:reduce){.ans__panel,.ans__card,.ans__chev{transition:none}}
 
 @media (min-width:1101px){.ans__col{display:flex;flex-direction:column}.ans__intro{min-height:236px}.ans__grid{margin-top:20px}}
+
+/* r26b: PEOPLE / AGENTS toggle hidden while it is over the answer section */
+.viewfix.is-over-answer{visibility:hidden;pointer-events:none}
 </style>
 <script>document.documentElement.classList.add("js");</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -4721,6 +4724,28 @@ window.__weather = function (THREE, ctx) {
     window.addEventListener('resize', () => { if (open >= 0) place(open); });
     col.__ans = { toggle };
   });
+})();
+
+/* r26b: the fixed PEOPLE / AGENTS toggle (top right, wide screens) steps aside while it is over "The compliance you answer to", so it never covers that section. It stays in the Menu panel under "Who is reading". */
+(function () {
+  const v = document.querySelector('.viewfix');
+  const a = document.getElementById('answer');
+  if (!v || !a) return;
+  let queued = false;
+  function check() {
+    queued = false;
+    const vr = v.getBoundingClientRect();
+    const ar = a.getBoundingClientRect();
+    const over = vr.width > 0 && vr.height > 0 && vr.left < ar.right && vr.right > ar.left && vr.top < ar.bottom && vr.bottom > ar.top;
+    v.classList.toggle('is-over-answer', over);
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('hashchange', () => { queue(); setTimeout(check, 400); });
+  document.addEventListener('click', () => { queue(); setTimeout(check, 450); });
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(a);
+  check();
 })();
 </script>
 </body>

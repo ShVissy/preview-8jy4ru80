@@ -2345,7 +2345,8 @@ html body :is(#proof,#frameworks,#programme) :is(.btn--line,.gd-btn--ghost,.plin
 .buy__logo--grey{filter:grayscale(1) contrast(1.15) brightness(.95);opacity:.8}
 @media (max-width:760px){.buy__row{grid-template-columns:1fr;gap:12px}.buy__logos{gap:16px 28px}.buy__logo{max-width:130px;transform:scale(.88);transform-origin:left center}}
 </style>
-<style id="r26-css">/* =====================================================================
+<style id="r26-css">
+/* =====================================================================
    r26 (requested as r24, 16 Dec 2026): "The compliance you answer to".
    Three columns, Standards, Customer requirements, Regulations, each a grid of the
    r23/r25 drop down cards. A card opens a panel under its own row, inside its column.
@@ -2409,6 +2410,9 @@ html body :is(#proof,#frameworks,#programme) :is(.btn--line,.gd-btn--ghost,.plin
 @media (prefers-reduced-motion:reduce){.ans__panel,.ans__card,.ans__chev{transition:none}}
 
 @media (min-width:1101px){.ans__col{display:flex;flex-direction:column}.ans__intro{min-height:236px}.ans__grid{margin-top:20px}}
+
+/* r26b: PEOPLE / AGENTS toggle hidden while it is over the answer section */
+.viewfix.is-over-answer{visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body data-view="human">
@@ -4966,6 +4970,7 @@ window.__weather = function (THREE, ctx) {
 
 </script>
 <script id="r26-js">
+
 /* r26: drop down cards in "The compliance you answer to". Each column has its own panel, which opens under the row of the chosen card. */
 (function () {
   const cols = Array.from(document.querySelectorAll('#answer .ans__col'));
@@ -5003,6 +5008,29 @@ window.__weather = function (THREE, ctx) {
     col.__ans = { toggle };
   });
 })();
+
+/* r26b: the fixed PEOPLE / AGENTS toggle (top right, wide screens) steps aside while it is over "The compliance you answer to", so it never covers that section. It stays in the Menu panel under "Who is reading". */
+(function () {
+  const v = document.querySelector('.viewfix');
+  const a = document.getElementById('answer');
+  if (!v || !a) return;
+  let queued = false;
+  function check() {
+    queued = false;
+    const vr = v.getBoundingClientRect();
+    const ar = a.getBoundingClientRect();
+    const over = vr.width > 0 && vr.height > 0 && vr.left < ar.right && vr.right > ar.left && vr.top < ar.bottom && vr.bottom > ar.top;
+    v.classList.toggle('is-over-answer', over);
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('hashchange', () => { queue(); setTimeout(check, 400); });
+  document.addEventListener('click', () => { queue(); setTimeout(check, 450); });
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(a);
+  check();
+})();
+
 </script>
 </body>
 </html>
