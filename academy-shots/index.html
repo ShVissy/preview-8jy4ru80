@@ -2423,6 +2423,115 @@ html body :is(#proof,#frameworks,#programme) :is(.btn--line,.gd-btn--ghost,.plin
 .ans27__foot p strong{color:var(--ink);font-weight:600}
 .ways--answer27 .deck.is-open .tile__name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}
 </style>
+<style id="r28-css">/* =====================================================================
+   r28 (18 Dec 2026)
+   A. The menu bar: the six nav groups sit in the pill on a desktop width, each
+      opening its own white card. Below 1080px the Menu button and its panel are
+      untouched, so a phone keeps the panel it already had.
+   B. "The compliance you answer to": the three columns share row tracks, so the
+      tags, headings, leads, body copy and the resting stacks line up.
+   ===================================================================== */
+
+/* ---------- A. the bar ---------- */
+.nav28{display:none}
+.nav28__list{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.nav28__item{position:relative;display:flex}
+.nav28__btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:999px;
+  background:none;color:inherit;cursor:pointer;white-space:nowrap;
+  font:400 14px/1 var(--f-display);letter-spacing:-.005em;
+  transition:opacity .14s linear,background-color .14s linear;
+}
+.nav28__btn:hover{opacity:.72}
+.nav28__chev{flex:none;opacity:.6;transition:transform .22s var(--ease-out,cubic-bezier(.2,.7,.2,1))}
+.nav28__item[data-open="1"] .nav28__btn{opacity:1}
+.nav28__item[data-open="1"] .nav28__chev{transform:rotate(180deg);opacity:1}
+.nav28__item.is-cur .nav28__btn > span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+
+/* the card hangs under its button, with a clear gap that is still part of the hover area */
+.nav28__drop{
+  position:absolute;top:100%;left:50%;z-index:5;padding-top:12px;
+  transform:translateX(calc(-50% + var(--nudge,0px)));
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .16s linear,visibility 0s linear .16s,translate .22s var(--ease-out,cubic-bezier(.2,.7,.2,1));
+  translate:0 -6px;
+}
+.nav28__item[data-open="1"] .nav28__drop{
+  opacity:1;visibility:visible;pointer-events:auto;translate:0 0;
+  transition:opacity .16s linear,visibility 0s linear,translate .26s var(--ease-out,cubic-bezier(.2,.7,.2,1));
+}
+.nav28__card{
+  display:grid;gap:4px 10px;padding:14px;
+  border-radius:20px;border:1px solid rgb(10 10 11 / .08);background:#fff;
+  box-shadow:0 24px 48px -28px rgb(10 10 11 / .45),0 8px 18px -14px rgb(10 10 11 / .18),0 1px 0 rgb(10 10 11 / .04);
+  color:var(--ink,#0a0a0b);text-align:left;
+}
+.nav28__card[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));width:min(680px,calc(100vw - 32px))}
+.nav28__card[data-cols="1"]{grid-template-columns:minmax(0,1fr);width:min(340px,calc(100vw - 32px))}
+.nav28__col{min-width:0}
+.nav28__lab{
+  margin:6px 10px 6px;font:500 10.5px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3,#757981);
+}
+.nav28__links{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.nav28__link{
+  display:block;padding:8px 10px;border-radius:12px;color:inherit;text-decoration:none;
+  transition:background-color .14s linear;
+}
+.nav28__link:hover{background:var(--paper-2,#f4f5f7)}
+.nav28__link:focus-visible{outline:2px solid var(--v-green,#12a160);outline-offset:-2px}
+.nav28__t{display:block;font:600 14px/1.25 var(--f-text,var(--f-display));letter-spacing:-.012em;color:var(--ink,#0a0a0b)}
+.nav28__d{display:block;margin-top:2px;font:400 12.5px/1.3 var(--f-text,var(--f-display));color:var(--ink-3,#757981);text-wrap:pretty}
+
+@media (min-width:1080px){
+  .pill{width:min(1180px,calc(100% - 24px))}
+  .js .nav28{display:block}
+  .pill__bar{gap:6px;padding-right:6px}
+  /* the bar is the menu on a desktop width; without JS the Menu button stays in charge */
+  .js .pill__bar > .pill__menu{display:none}
+  .pill.is-open .nav28{visibility:hidden}
+}
+/* on a width where the wider pill would reach the PEOPLE / AGENTS toggle, the toggle drops
+   under the pill instead of hiding behind it (r28.js measures it) */
+.viewfix.is-under-bar{top:calc(76px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){
+  .nav28__drop,.nav28__chev,.nav28__btn,.nav28__link{transition:none}
+  .nav28__drop{translate:0 0}
+}
+
+/* ---------- B. the three columns on shared row tracks ---------- */
+/* rows: tag, heading, lead, body copy, the stack, the spacer, the pair list, the link */
+@media (min-width:861px){
+  .ways--answer27 .ways__grid{
+    grid-template-rows:repeat(8,auto);align-items:start;
+    row-gap:0;column-gap:clamp(28px,3vw,48px);
+  }
+  .ways--answer27 .way.way--deck{
+    display:grid;grid-template-rows:subgrid;grid-row:span 8;row-gap:0;
+  }
+  .ways--answer27 .way.way--deck > .way__body{
+    display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start;
+  }
+  .ways--answer27 .way.way--deck > .way__body > h3{align-self:start}
+  .ways--answer27 .way.way--deck > .way__lead,
+  .ways--answer27 .way.way--deck .way__lead{margin-top:10px}
+  .ways--answer27 .way.way--deck .way__desc{margin-top:8px;min-height:0}
+  /* breathing room above and below the resting stacks */
+  .ways--answer27 .way.way--deck .deck{margin:clamp(26px,3.4vw,40px) 0 clamp(18px,2.2vw,28px)}
+  .ways--answer27 .way.way--deck .way__spacer{min-height:clamp(10px,1.4vw,20px)}
+  .ways--answer27 .way.way--deck dl{margin-top:0;align-self:start}
+  .ways--answer27 .way.way--deck .way__more{align-self:start}
+}
+/* without subgrid (older Safari and Firefox), the same baselines from the tallest case */
+@supports not (grid-template-rows:subgrid){
+  @media (min-width:861px){
+    .ways--answer27 .way.way--deck{display:flex}
+    .ways--answer27 .way.way--deck > .way__body{display:block}
+    .ways--answer27 .way.way--deck h3{min-height:1.84em}
+    .ways--answer27 .way.way--deck .way__desc{min-height:5.8em}
+  }
+}
+</style>
 </head>
 <body data-view="human">
 <a class="skip" href="#main">Skip to content</a>
@@ -2433,12 +2542,16 @@ html body :is(#proof,#frameworks,#programme) :is(.btn--line,.gd-btn--ghost,.plin
   <div class="pill__shell" aria-hidden="true"></div>
   <div class="pill__bar">
     <a class="pill__mark" href="#home" aria-label="Vissibl home"><span class="pill__wordmark" aria-hidden="true"></span></a>
+    
+    <nav class="nav28" aria-label="Main menu">
+      <ul class="nav28__list"><li class="nav28__item" data-group="Platform"><button type="button" class="nav28__btn" id="nav28-b-product" aria-expanded="false" aria-controls="nav28-d-product"><span>Product</span><svg class="nav28__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.4 5 5 9 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav28__drop" id="nav28-d-product"><div class="nav28__card" data-cols="2"><section class="nav28__col"><p class="nav28__lab">Run your programme</p><ul class="nav28__links"><li><a class="nav28__link" href="#platform-vissi-audit"><span class="nav28__t">Vissi Audit</span><span class="nav28__d">Clause-by-clause gap report on your documents</span></a></li><li><a class="nav28__link" href="#platform-compliance-workflow"><span class="nav28__t">Compliance workflow</span><span class="nav28__d">Every control owned, scheduled and evidenced</span></a></li><li><a class="nav28__link" href="#platform-document-vault"><span class="nav28__t">Document vault</span><span class="nav28__d">Version control, approvals and review dates</span></a></li><li><a class="nav28__link" href="#platform-non-conformance"><span class="nav28__t">Non-conformance</span><span class="nav28__d">Raise, action and verify NCRs to closure</span></a></li><li><a class="nav28__link" href="#platform-training-and-competency"><span class="nav28__t">Training &amp; competency</span><span class="nav28__d">Competency matrix and training records</span></a></li></ul></section><section class="nav28__col"><p class="nav28__lab">Risk, AI and regulations</p><ul class="nav28__links"><li><a class="nav28__link" href="#platform-vissi-research"><span class="nav28__t">Vissi Research</span><span class="nav28__d">Continuous due diligence on every supplier</span></a></li><li><a class="nav28__link" href="#vendor-risk-management-software"><span class="nav28__t">Vendor risk</span><span class="nav28__d">Subcontractor licences and insurance, current</span></a></li><li><a class="nav28__link" href="#vissi-managed"><span class="nav28__t">Vissi Managed</span><span class="nav28__d">Our compliance team runs your programme</span></a></li><li><a class="nav28__link" href="#ai-governance"><span class="nav28__t">AI governance</span><span class="nav28__d">Know what every AI agent is allowed to do</span></a></li><li><a class="nav28__link" href="#regulatory"><span class="nav28__t">Regulatory</span><span class="nav28__d">The regulations you answer to, place by place</span></a></li></ul></section></div></div></li><li class="nav28__item" data-group="Solutions"><button type="button" class="nav28__btn" id="nav28-b-solutions" aria-expanded="false" aria-controls="nav28-d-solutions"><span>Solutions</span><svg class="nav28__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.4 5 5 9 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav28__drop" id="nav28-d-solutions"><div class="nav28__card" data-cols="2"><section class="nav28__col"><p class="nav28__lab">Projects and heavy industry</p><ul class="nav28__links"><li><a class="nav28__link" href="#industries-construction"><span class="nav28__t">Construction &amp; civil</span><span class="nav28__d">ISO 9001, 14001 and 45001 for site work</span></a></li><li><a class="nav28__link" href="#industries-oil-and-gas"><span class="nav28__t">Oil &amp; gas</span><span class="nav28__d">API Q1 and Q2 beside the ISO standards</span></a></li><li><a class="nav28__link" href="#industries-energy-and-resources"><span class="nav28__t">Energy &amp; resources</span><span class="nav28__d">Multi-site compliance across remote assets</span></a></li><li><a class="nav28__link" href="#industries-manufacturing"><span class="nav28__t">Manufacturing</span><span class="nav28__d">Quality, safety and environment in one place</span></a></li></ul></section><section class="nav28__col"><p class="nav28__lab">Services and technology</p><ul class="nav28__links"><li><a class="nav28__link" href="#industries-facilities-management"><span class="nav28__t">Facilities management</span><span class="nav28__d">Multi-site compliance and contractor oversight</span></a></li><li><a class="nav28__link" href="#industries-industrial-services"><span class="nav28__t">Industrial services</span><span class="nav28__d">Ready for client audits and prequalification</span></a></li><li><a class="nav28__link" href="#industries-technology"><span class="nav28__t">Technology</span><span class="nav28__d">ISO 27001, SOC 2, ISO 42001 and GDPR</span></a></li><li><a class="nav28__link" href="#industries-bpo"><span class="nav28__t">BPO &amp; outsourcing</span><span class="nav28__d">Client requirements and privacy law together</span></a></li></ul></section></div></div></li><li class="nav28__item" data-group="Frameworks"><button type="button" class="nav28__btn" id="nav28-b-frameworks" aria-expanded="false" aria-controls="nav28-d-frameworks"><span>Frameworks</span><svg class="nav28__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.4 5 5 9 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav28__drop" id="nav28-d-frameworks"><div class="nav28__card" data-cols="2"><section class="nav28__col"><p class="nav28__lab">ISO standards</p><ul class="nav28__links"><li><a class="nav28__link" href="#iso-9001"><span class="nav28__t">ISO 9001</span><span class="nav28__d">Quality management</span></a></li><li><a class="nav28__link" href="#iso-14001"><span class="nav28__t">ISO 14001</span><span class="nav28__d">Environmental management</span></a></li><li><a class="nav28__link" href="#iso-45001"><span class="nav28__t">ISO 45001</span><span class="nav28__d">Health and safety</span></a></li><li><a class="nav28__link" href="#iso-27001"><span class="nav28__t">ISO 27001</span><span class="nav28__d">Information security</span></a></li><li><a class="nav28__link" href="#iso-13485"><span class="nav28__t">ISO 13485</span><span class="nav28__d">Medical device quality</span></a></li><li><a class="nav28__link" href="#iso-42001"><span class="nav28__t">ISO 42001</span><span class="nav28__d">AI management systems</span></a></li></ul></section><section class="nav28__col"><p class="nav28__lab">Beyond ISO</p><ul class="nav28__links"><li><a class="nav28__link" href="#soc-2"><span class="nav28__t">SOC 2</span><span class="nav28__d">Type 1 and Type 2 readiness</span></a></li><li><a class="nav28__link" href="#industry-standards"><span class="nav28__t">Industry standards</span><span class="nav28__d">Sector frameworks in the same product</span></a></li><li><a class="nav28__link" href="#guides-integrated-management-system-software"><span class="nav28__t">Integrated management systems</span><span class="nav28__d">Run overlapping ISO clauses once</span></a></li></ul></section></div></div></li><li class="nav28__item" data-group="Regions"><button type="button" class="nav28__btn" id="nav28-b-regions" aria-expanded="false" aria-controls="nav28-d-regions"><span>Regions</span><svg class="nav28__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.4 5 5 9 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav28__drop" id="nav28-d-regions"><div class="nav28__card" data-cols="2"><section class="nav28__col"><p class="nav28__lab">Asia Pacific</p><ul class="nav28__links"><li><a class="nav28__link" href="#iso-27001-australia"><span class="nav28__t">Australia</span><span class="nav28__d">ISO 27001 and the Privacy Act 1988</span></a></li><li><a class="nav28__link" href="#iso-27001-singapore"><span class="nav28__t">Singapore</span><span class="nav28__d">ISO 27001 and the PDPA 2012</span></a></li><li><a class="nav28__link" href="#guides-southeast-asia-compliance"><span class="nav28__t">Southeast Asia</span><span class="nav28__d">Data protection across six countries</span></a></li><li><a class="nav28__link" href="#guides-south-asia-data-protection"><span class="nav28__t">South Asia</span><span class="nav28__d">India DPDP and Sri Lanka PDPA deadlines</span></a></li></ul></section><section class="nav28__col"><p class="nav28__lab">Middle East, UK and US</p><ul class="nav28__links"><li><a class="nav28__link" href="#guides-gcc-compliance"><span class="nav28__t">Middle East &amp; GCC</span><span class="nav28__d">PDPL, NCA ECC, SAMA and ISO together</span></a></li><li><a class="nav28__link" href="#iso-27001-uae"><span class="nav28__t">UAE</span><span class="nav28__d">ISO 27001 and the UAE PDPL</span></a></li><li><a class="nav28__link" href="#guides-uk-compliance"><span class="nav28__t">United Kingdom</span><span class="nav28__d">UK GDPR, health and safety, CDM 2015</span></a></li><li><a class="nav28__link" href="#guides-us-compliance-2027"><span class="nav28__t">United States in 2027</span><span class="nav28__d">SOC 2, state privacy and AI laws</span></a></li></ul></section></div></div></li><li class="nav28__item" data-group="Resources"><button type="button" class="nav28__btn" id="nav28-b-resources" aria-expanded="false" aria-controls="nav28-d-resources"><span>Resources</span><svg class="nav28__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.4 5 5 9 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav28__drop" id="nav28-d-resources"><div class="nav28__card" data-cols="2"><section class="nav28__col"><p class="nav28__lab">Learn &amp; Support</p><ul class="nav28__links"><li><a class="nav28__link" href="#academy"><span class="nav28__t">Academy</span><span class="nav28__d">Short courses on running compliance in Vissibl</span></a></li><li><a class="nav28__link" href="#help"><span class="nav28__t">Help Center</span><span class="nav28__d">Step-by-step guides to every Vissibl feature</span></a></li><li><a class="nav28__link" href="#resources"><span class="nav28__t">Guides &amp; comparisons</span><span class="nav28__d">Practical ISO and compliance playbooks</span></a></li><li><a class="nav28__link" href="#blog"><span class="nav28__t">Blog</span><span class="nav28__d">Product updates and compliance insights</span></a></li></ul></section><section class="nav28__col"><p class="nav28__lab">Tools &amp; Checklists</p><ul class="nav28__links"><li><a class="nav28__link" href="#roi-calculator"><span class="nav28__t">ROI calculator</span><span class="nav28__d">Estimate time and audit cost savings</span></a></li><li><a class="nav28__link" href="#iso-27001-checklist"><span class="nav28__t">ISO 27001 checklist</span><span class="nav28__d">Clause-by-clause readiness guide</span></a></li><li><a class="nav28__link" href="#iso-42001-checklist"><span class="nav28__t">ISO 42001 checklist</span><span class="nav28__d">AI management system readiness guide</span></a></li><li><a class="nav28__link" href="#guides-ai-compliance-agents"><span class="nav28__t">AI compliance agents</span><span class="nav28__d">How automated compliance works</span></a></li></ul></section></div></div></li><li class="nav28__item" data-group="Company"><button type="button" class="nav28__btn" id="nav28-b-company" aria-expanded="false" aria-controls="nav28-d-company"><span>Company</span><svg class="nav28__chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1.4 5 5 9 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav28__drop" id="nav28-d-company"><div class="nav28__card" data-cols="1"><section class="nav28__col"><p class="nav28__lab">Vissibl</p><ul class="nav28__links"><li><a class="nav28__link" href="#about"><span class="nav28__t">About</span><span class="nav28__d">Who we are and why we built Vissibl</span></a></li><li><a class="nav28__link" href="#partners"><span class="nav28__t">Partners</span><span class="nav28__d">For ISO consultants and QHSE practitioners</span></a></li><li><a class="nav28__link" href="#pricing"><span class="nav28__t">Pricing</span><span class="nav28__d">Plans by framework, unlimited users</span></a></li></ul></section></div></div></li></ul>
+    </nav>
     <button class="pill__menu" type="button" aria-expanded="false" aria-controls="pillPanel">Menu</button>
     <a class="pill__cta" href="#book-a-demo">Book a demo</a>
   </div>
   <nav class="pill__panel" id="pillPanel" aria-label="Main" hidden>
     <ul class="pill__groups">
-      <li class="pill__group" data-group="Platform"><button type="button" class="pill__gbtn" aria-expanded="false">Platform</button><ul class="pill__sub" aria-label="Platform"><li><a href="#platform-vissi-audit">Vissi Audit</a></li><li><a href="#platform-compliance-workflow">Compliance workflow</a></li><li><a href="#platform-document-vault">Document vault</a></li><li><a href="#platform-non-conformance">Non-conformance</a></li><li><a href="#platform-training-and-competency">Training &amp; competency</a></li><li><a href="#platform-vissi-research">Vissi Research</a></li><li><a href="#vendor-risk-management-software">Vendor risk</a></li><li><a href="#vissi-managed">Vissi Managed</a></li><li><a href="#ai-governance">AI governance</a></li><li><a href="#regulatory">Regulatory</a></li></ul></li><li class="pill__group" data-group="Solutions"><button type="button" class="pill__gbtn" aria-expanded="false">Solutions</button><ul class="pill__sub" aria-label="Solutions"><li><a href="#industries-construction">Construction &amp; civil</a></li><li><a href="#industries-oil-and-gas">Oil &amp; gas</a></li><li><a href="#industries-energy-and-resources">Energy &amp; resources</a></li><li><a href="#industries-manufacturing">Manufacturing</a></li><li><a href="#industries-facilities-management">Facilities management</a></li><li><a href="#industries-industrial-services">Industrial services</a></li><li><a href="#industries-technology">Technology</a></li><li><a href="#industries-bpo">BPO &amp; outsourcing</a></li></ul></li><li class="pill__group" data-group="Frameworks"><button type="button" class="pill__gbtn" aria-expanded="false">Frameworks</button><ul class="pill__sub" aria-label="Frameworks"><li><a href="#iso-9001">ISO 9001</a></li><li><a href="#iso-14001">ISO 14001</a></li><li><a href="#iso-45001">ISO 45001</a></li><li><a href="#iso-27001">ISO 27001</a></li><li><a href="#iso-13485">ISO 13485</a></li><li><a href="#iso-42001">ISO 42001</a></li><li><a href="#soc-2">SOC 2</a></li><li><a href="#industry-standards">Industry standards</a></li><li><a href="#guides-integrated-management-system-software">Integrated management systems</a></li></ul></li><li class="pill__group" data-group="Regions"><button type="button" class="pill__gbtn" aria-expanded="false">Regions</button><ul class="pill__sub" aria-label="Regions"><li><a href="#guides-gcc-compliance">Middle East &amp; GCC</a></li><li><a href="#guides-south-asia-data-protection">South Asia</a></li><li><a href="#guides-southeast-asia-compliance">Southeast Asia</a></li><li><a href="#iso-27001-australia">Australia</a></li><li><a href="#iso-27001-singapore">Singapore</a></li><li><a href="#iso-27001-uae">UAE</a></li><li><a href="#guides-uk-compliance">United Kingdom</a></li><li><a href="#guides-us-compliance-2027">United States in 2027</a></li></ul></li><li class="pill__group" data-group="Resources"><button type="button" class="pill__gbtn" aria-expanded="false">Resources</button><ul class="pill__sub" aria-label="Resources"><li><a href="#blog">Blog</a></li><li><a href="#resources">Guides &amp; comparisons</a></li><li><a href="#best-compliance-software-operational-industries">Best compliance software</a></li><li><a href="#guides-ai-compliance-agents">AI compliance agents</a></li><li><a href="#iso-27001-checklist">ISO 27001 checklist</a></li><li><a href="#iso-42001-checklist">ISO 42001 checklist</a></li><li><a href="#roi-calculator">ROI calculator</a></li><li><a href="https://docs.vissibl.ai">Help docs</a></li></ul></li><li class="pill__group" data-group="Company"><button type="button" class="pill__gbtn" aria-expanded="false">Company</button><ul class="pill__sub" aria-label="Company"><li><a href="#about">About</a></li><li><a href="#partners">Partners</a></li><li><a href="#pricing">Pricing</a></li></ul></li>
+      <li class="pill__group" data-group="Platform"><button type="button" class="pill__gbtn" aria-expanded="false">Product</button><ul class="pill__sub" aria-label="Product"><li><a href="#platform-vissi-audit">Vissi Audit</a></li><li><a href="#platform-compliance-workflow">Compliance workflow</a></li><li><a href="#platform-document-vault">Document vault</a></li><li><a href="#platform-non-conformance">Non-conformance</a></li><li><a href="#platform-training-and-competency">Training &amp; competency</a></li><li><a href="#platform-vissi-research">Vissi Research</a></li><li><a href="#vendor-risk-management-software">Vendor risk</a></li><li><a href="#vissi-managed">Vissi Managed</a></li><li><a href="#ai-governance">AI governance</a></li><li><a href="#regulatory">Regulatory</a></li></ul></li><li class="pill__group" data-group="Solutions"><button type="button" class="pill__gbtn" aria-expanded="false">Solutions</button><ul class="pill__sub" aria-label="Solutions"><li><a href="#industries-construction">Construction &amp; civil</a></li><li><a href="#industries-oil-and-gas">Oil &amp; gas</a></li><li><a href="#industries-energy-and-resources">Energy &amp; resources</a></li><li><a href="#industries-manufacturing">Manufacturing</a></li><li><a href="#industries-facilities-management">Facilities management</a></li><li><a href="#industries-industrial-services">Industrial services</a></li><li><a href="#industries-technology">Technology</a></li><li><a href="#industries-bpo">BPO &amp; outsourcing</a></li></ul></li><li class="pill__group" data-group="Frameworks"><button type="button" class="pill__gbtn" aria-expanded="false">Frameworks</button><ul class="pill__sub" aria-label="Frameworks"><li><a href="#iso-9001">ISO 9001</a></li><li><a href="#iso-14001">ISO 14001</a></li><li><a href="#iso-45001">ISO 45001</a></li><li><a href="#iso-27001">ISO 27001</a></li><li><a href="#iso-13485">ISO 13485</a></li><li><a href="#iso-42001">ISO 42001</a></li><li><a href="#soc-2">SOC 2</a></li><li><a href="#industry-standards">Industry standards</a></li><li><a href="#guides-integrated-management-system-software">Integrated management systems</a></li></ul></li><li class="pill__group" data-group="Regions"><button type="button" class="pill__gbtn" aria-expanded="false">Regions</button><ul class="pill__sub" aria-label="Regions"><li><a href="#iso-27001-australia">Australia</a></li><li><a href="#iso-27001-singapore">Singapore</a></li><li><a href="#guides-southeast-asia-compliance">Southeast Asia</a></li><li><a href="#guides-south-asia-data-protection">South Asia</a></li><li><a href="#guides-gcc-compliance">Middle East &amp; GCC</a></li><li><a href="#iso-27001-uae">UAE</a></li><li><a href="#guides-uk-compliance">United Kingdom</a></li><li><a href="#guides-us-compliance-2027">United States in 2027</a></li></ul></li><li class="pill__group" data-group="Resources"><button type="button" class="pill__gbtn" aria-expanded="false">Resources</button><ul class="pill__sub" aria-label="Resources"><li><a href="#academy">Academy</a></li><li><a href="#help">Help Center</a></li><li><a href="#resources">Guides &amp; comparisons</a></li><li><a href="#blog">Blog</a></li><li><a href="#roi-calculator">ROI calculator</a></li><li><a href="#iso-27001-checklist">ISO 27001 checklist</a></li><li><a href="#iso-42001-checklist">ISO 42001 checklist</a></li><li><a href="#guides-ai-compliance-agents">AI compliance agents</a></li></ul></li><li class="pill__group" data-group="Company"><button type="button" class="pill__gbtn" aria-expanded="false">Company</button><ul class="pill__sub" aria-label="Company"><li><a href="#about">About</a></li><li><a href="#partners">Partners</a></li><li><a href="#pricing">Pricing</a></li></ul></li>
       <li class="pill__demo"><a href="#book-a-demo">Book a demo</a></li>
     </ul>
     <div class="pill__aside">
@@ -5038,6 +5151,212 @@ window.__weather = function (THREE, ctx) {
   document.addEventListener('click', () => { queue(); setTimeout(check, 450); });
   if (window.ResizeObserver) new ResizeObserver(queue).observe(a);
   check();
+})();
+
+</script>
+<script id="r28-js">
+/* r28: the menu bar. Each group opens its card on hover with a short close delay, on click or
+   tap, and from the keyboard. Only one card is open at a time. Below the desktop width the bar
+   is not shown and the Menu panel is in charge, so nothing here runs for it. */
+(() => {
+  const nav = document.querySelector('.nav28');
+  if (!nav) return;
+  const items = Array.from(nav.querySelectorAll('.nav28__item'));
+  if (!items.length) return;
+
+  const CLOSE_DELAY = 150;                                   /* the pointer's grace period */
+  const SWITCH_DELAY = 90;        /* a pointer only crossing a neighbour does not switch card */
+  const barMq = window.matchMedia('(min-width: 1080px)');
+  const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const onBar = () => barMq.matches;
+  const canHover = () => hoverMq.matches;
+
+  let openItem = null, closeTimer = 0, switchTimer = 0;
+  /* the last place the pointer was seen, so a card does not shut under a pointer that is
+     still over it or over the gap above it */
+  let px = -1, py = -1;
+  const mark = (e) => { px = e.clientX; py = e.clientY; };
+  document.addEventListener('pointermove', mark, { capture: true, passive: true });
+
+  const btnOf = (li) => li.querySelector('.nav28__btn');
+  const dropOf = (li) => li.querySelector('.nav28__drop');
+
+  function place(li) {
+    /* keep the card on screen: nudge it in from whichever edge it would cross */
+    const card = li.querySelector('.nav28__card');
+    if (!card) return;
+    li.style.setProperty('--nudge', '0px');
+    const r = card.getBoundingClientRect(), pad = 12;
+    let dx = 0;
+    if (r.left < pad) dx = pad - r.left;
+    else if (r.right > window.innerWidth - pad) dx = (window.innerWidth - pad) - r.right;
+    if (dx) li.style.setProperty('--nudge', Math.round(dx) + 'px');
+  }
+
+  function open(li) {
+    clearTimeout(closeTimer);
+    if (openItem === li) return;
+    if (openItem) shut(openItem);
+    li.dataset.open = '1';
+    btnOf(li).setAttribute('aria-expanded', 'true');
+    openItem = li;
+    place(li);
+  }
+
+  function shut(li) {
+    if (!li) return;
+    delete li.dataset.open;
+    btnOf(li).setAttribute('aria-expanded', 'false');
+    if (openItem === li) openItem = null;
+  }
+
+  function closeAll() {
+    clearTimeout(closeTimer);
+    clearTimeout(switchTimer);
+    items.forEach(shut);
+  }
+
+  function hoverOpen(li) {
+    clearTimeout(switchTimer);
+    /* with nothing open the card comes at once; with another card open the pointer has to
+       settle on the button, so a diagonal run into the open card does not switch cards */
+    if (!openItem || openItem === li) { open(li); return; }
+    switchTimer = setTimeout(() => { if (li.matches(':hover')) open(li); }, SWITCH_DELAY);
+  }
+
+  function over(li) {
+    /* the button and its card, with the gap between them, count as one hover area */
+    const boxes = [li.getBoundingClientRect(), dropOf(li).getBoundingClientRect()];
+    return boxes.some((r) => px >= r.left - 2 && px <= r.right + 2 && py >= r.top - 2 && py <= r.bottom + 2);
+  }
+
+  function closeSoon(li) {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (li.contains(document.activeElement)) return;
+      if (openItem === li && over(li)) { closeSoon(li); return; }   /* still under the pointer */
+      shut(li);
+    }, CLOSE_DELAY);
+  }
+
+  items.forEach((li) => {
+    const btn = btnOf(li), drop = dropOf(li);
+
+    /* hover: open at once, close after a beat, so crossing the gap to the card is safe */
+    li.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || !onBar() || !canHover()) return;
+      mark(e);
+      hoverOpen(li);
+    });
+    li.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || !onBar() || !canHover()) return;
+      mark(e);
+      clearTimeout(switchTimer);
+      if (openItem === li) closeSoon(li);
+    });
+    /* moving back in cancels the pending close */
+    li.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' && openItem === li) clearTimeout(closeTimer);
+    });
+
+    /* click and tap: a plain toggle, which is also what Enter and Space do on the button */
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!onBar()) return;
+      if (li.dataset.open) shut(li); else open(li);
+    });
+
+    /* keyboard */
+    btn.addEventListener('keydown', (e) => {
+      if (!onBar()) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        open(li);
+        const first = drop.querySelector('a');
+        if (first) first.focus();
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const i = items.indexOf(li);
+        const next = items[(i + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length];
+        e.preventDefault();
+        btnOf(next).focus();
+        if (openItem) open(next);
+      }
+    });
+    li.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !li.dataset.open) return;
+      e.preventDefault();
+      shut(li);
+      btn.focus();
+    });
+
+    /* focus: tabbing in opens the card, tabbing out of the group closes it */
+    btn.addEventListener('focus', () => { if (onBar() && openItem && openItem !== li) open(li); });
+    li.addEventListener('focusin', () => { if (onBar()) clearTimeout(closeTimer); });
+    li.addEventListener('focusout', (e) => {
+      if (!onBar()) return;
+      if (e.relatedTarget && li.contains(e.relatedTarget)) return;
+      if (li.matches(':hover')) return;
+      shut(li);
+    });
+
+    /* a link closes the card it came from */
+    drop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeAll()));
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (openItem && !openItem.contains(e.target)) closeAll();
+  });
+  window.addEventListener('resize', () => { if (openItem) place(openItem); });
+  barMq.addEventListener('change', closeAll);
+
+  /* mirror the router's current group onto the bar */
+  const syncCurrent = () => {
+    items.forEach((li) => {
+      const g = document.querySelector('.pill__group[data-group="' + li.dataset.group + '"]');
+      li.classList.toggle('is-cur', !!g && g.classList.contains('is-cur'));
+    });
+  };
+  window.addEventListener('hashchange', () => requestAnimationFrame(syncCurrent));
+  syncCurrent();
+
+  /* the pill is wider now: on the widths where it would reach the fixed PEOPLE / AGENTS toggle,
+     the toggle drops under it */
+  const fix = document.querySelector('.viewfix');
+  const bar = document.querySelector('.pill__bar');
+  const clearance = () => {
+    if (!fix || !bar) return;
+    fix.classList.remove('is-under-bar');
+    if (!onBar() || getComputedStyle(fix).display === 'none') return;
+    const b = bar.getBoundingClientRect(), f = fix.getBoundingClientRect();
+    if (b.right + 16 > f.left && b.top < f.bottom) fix.classList.add('is-under-bar');
+  };
+  clearance();
+  window.addEventListener('resize', clearance);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(clearance);
+
+  window.__nav28 = { open: (i) => open(items[i]), close: closeAll, openIndex: () => items.indexOf(openItem) };
+})();
+
+/* r28: without subgrid support the three columns of "The compliance you answer to" are evened
+   out by measurement instead. Modern Chrome, Safari and Firefox all take the CSS path. */
+(() => {
+  if (CSS.supports('grid-template-rows', 'subgrid')) return;
+  const grid = document.querySelector('.ways--answer27 .ways__grid');
+  if (!grid) return;
+  const rows = [['h3'], ['.way__lead'], ['.way__desc']];
+  const even = () => {
+    const wide = window.matchMedia('(min-width: 861px)').matches;
+    rows.forEach(([sel]) => {
+      const els = Array.from(grid.querySelectorAll('.way ' + sel));
+      els.forEach((el) => { el.style.minHeight = ''; });
+      if (!wide) return;
+      const h = Math.max(...els.map((el) => el.getBoundingClientRect().height));
+      els.forEach((el) => { el.style.minHeight = h.toFixed(1) + 'px'; });
+    });
+  };
+  even();
+  window.addEventListener('resize', even);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
 })();
 
 </script>
